@@ -13,6 +13,12 @@ test_that("the app starts, loads the demonstration and draws the tabs", {
                                    timeout = 30 * 1000,
                                    height = 900, width = 1400)
   on.exit(app$stop(), add = TRUE)
+  # wait until an element shows the expected text: wait_for_idle() can
+  # return before a slow runner (macOS) has drawn the output
+  wait_text <- function(id, pattern) {
+    js <- sprintf("(function(){var e=document.getElementById('%s');return e!==null&&/%s/.test(e.innerText);})()", id, pattern)
+    try(app$wait_for_js(js, timeout = 30 * 1000), silent = TRUE)
+  }
   app$wait_for_idle()
   expect_match(app$get_text("title"), "RegionSPC")
   app$set_inputs(nav = "phase1")
@@ -22,8 +28,10 @@ test_that("the app starts, loads the demonstration and draws the tabs", {
   expect_match(html, "leaflet")
   app$set_inputs(nav = "register")
   app$wait_for_idle()
+  wait_text("register-info", "regions in the register")
   expect_match(app$get_text("#register-info"), "regions in the register")
   app$set_inputs(nav = "errata")
   app$wait_for_idle()
+  wait_text("errata-headline", "Register")
   expect_match(app$get_text("#errata-headline"), "Register")
 })
