@@ -1,0 +1,13 @@
+^.*\.Rproj$
+^\.Rproj\.user$
+^LICENSE\.md$
+^\.github$
+^\.gitignore$
+^data-raw$
+^\.rlib$
+^cran-comments\.md$
+^tests/testthat/_problems$
+^tests/testthat/_snaps$
+^README\.Rmd$
+^app\.R$
+^screenshots$

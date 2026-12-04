@@ -1,0 +1,53 @@
+Package: RegionSPCapp
+Type: Package
+Title: Shiny Platform for Regional Consumption Process Monitoring
+Version: 0.1.0
+Authors@R: c(
+    person("Ibrahim", "Niankara", email = "Ibrahim.niankara@aau.ac.ae",
+           role = c("aut", "cre")),
+    person("BRASS Digital Lab", role = "fnd",
+           comment = "LLC registered in Burkina Faso, RCCM BF-OUA-01-2026-B13-02466; https://brassbe1982-bdlweb.share.connect.posit.cloud/"))
+Description: A 'shiny' platform for the statistical process control of
+    regional household consumption implemented in the 'RegionSPC' package.
+    It loads a results bundle (aggregates only), household profiles of any
+    regional bloc or the built-in synthetic West African Economic and
+    Monetary Union (WAEMU) demonstration, and shows the Phase I indices,
+    maps, control and funnel charts, cross-national tests, the register of
+    flagged regions, the stored Phase II copula regression extracts (with an
+    optional new fit run in the background), the link of the two phases,
+    the policy map, sensitivity results, Quarto reports in English and
+    French, and the errata of a published analysis. Every tab degrades
+    gracefully when household data or Phase II results are absent. The
+    framework builds on Niankara et al. (2025)
+    <doi:10.1109/GCET68529.2025.11450624>.
+URL: https://github.com/brassbe1982/RegionSPCapp
+BugReports: https://github.com/brassbe1982/RegionSPCapp/issues
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 4.1.0)
+Imports:
+    RegionSPC (>= 0.1.0),
+    bslib (>= 0.6.0),
+    DT,
+    ggplot2 (>= 3.5.0),
+    leaflet,
+    sf,
+    shiny (>= 1.8.1),
+    stats,
+    utils
+Suggests:
+    chromote,
+    GJRM,
+    knitr,
+    mgcv,
+    mirai,
+    quarto,
+    rmarkdown,
+    shinytest2,
+    testthat (>= 3.0.0),
+    withr,
+    yaml
+Remotes: brassbe1982/RegionSPC
+Config/testthat/edition: 3
+Roxygen: list(markdown = TRUE)
+Config/roxygen2/version: 8.1.1

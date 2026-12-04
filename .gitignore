@@ -1,0 +1,5 @@
+.Rproj.user
+.Rhistory
+.RData
+.rlib/
+tests/testthat/_snaps/
